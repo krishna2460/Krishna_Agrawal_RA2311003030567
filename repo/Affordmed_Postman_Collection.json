@@ -1,0 +1,212 @@
+{
+  "info": {
+    "name": "Affordmed Notification System API",
+    "description": "Complete API collection for testing the Affordmed Notification System + Vehicle Scheduler",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Basic Notifications",
+      "item": [
+        {
+          "name": "POST /notify - Add Notification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"Placement\",\n  \"message\": \"Test notification from Postman\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/notify",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["notify"]
+            }
+          }
+        },
+        {
+          "name": "GET /notifications - Get All Notifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/notifications",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["notifications"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stage 3: DB Optimization",
+      "item": [
+        {
+          "name": "GET /notifications/unread - Unread Notifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/notifications/unread",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["notifications", "unread"]
+            }
+          }
+        },
+        {
+          "name": "GET /notifications/placement-last7 - Placement Last 7 Days",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/notifications/placement-last7",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["notifications", "placement-last7"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stage 4: Performance",
+      "item": [
+        {
+          "name": "GET /notifications/paginated - Paginated Notifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/notifications/paginated?page=1&limit=5",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["notifications", "paginated"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /notifications/cached - Cached Notifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/notifications/cached",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["notifications", "cached"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stage 5: Scalable Notification System",
+      "item": [
+        {
+          "name": "POST /notify/scalable - Scalable Notification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"Result\",\n  \"message\": \"Scalable notification test\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/notify/scalable",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["notify", "scalable"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stage 6: Priority Inbox (Requires JWT)",
+      "item": [
+        {
+          "name": "GET /priority - Priority Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN_HERE",
+                "description": "Replace YOUR_JWT_TOKEN_HERE with actual JWT token"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3001/priority",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["priority"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vehicle Maintenance Scheduler (Requires JWT)",
+      "item": [
+        {
+          "name": "GET /vehicles/optimal - Optimal Vehicle Tasks",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN_HERE",
+                "description": "Replace YOUR_JWT_TOKEN_HERE with actual JWT token"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3001/vehicles/optimal",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["vehicles", "optimal"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3001",
+      "type": "string"
+    }
+  ]
+}
